@@ -20,8 +20,14 @@ interface PostIdRouteProps {
     params: Promise<{ postId: string }>
 }
 
+const STATIC_PARAMS_PLACEHOLDER = "__placeholder__";
+
 export async function generateStaticParams() {
     const posts = await getPostParams()
+
+    if (posts.length === 0) {
+        return [{ postId: STATIC_PARAMS_PLACEHOLDER }]
+    }
 
     return posts.map((post) => ({
         postId: post._id,
@@ -30,6 +36,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({params} : PostIdRouteProps) : Promise<Metadata> {
     const { postId } = await params;
+
+    if (postId === STATIC_PARAMS_PLACEHOLDER) {
+        return {
+            title: 'Judul Blog tidak ditemukan'
+        }
+    }
 
     const post = await getPost(postId)
     if(!post) {
@@ -50,7 +62,7 @@ export async function generateMetadata({params} : PostIdRouteProps) : Promise<Me
 export default async function BlogDetailPage({params} : PostIdRouteProps) {
     const { postId } = await params;
 
-    if (/\.[a-z0-9]+$/i.test(postId)) {
+    if (postId === STATIC_PARAMS_PLACEHOLDER || /\.[a-z0-9]+$/i.test(postId)) {
         notFound();
     }
 

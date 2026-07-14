@@ -1,17 +1,28 @@
 import { buttonVariants } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { api } from "@/convex/_generated/api"
 import { fetchQuery } from "convex/nextjs"
-import { useQuery } from "convex/react"
+import { Metadata } from "next"
+import { cacheLife, cacheTag } from "next/cache"
 import Image from "next/image"
 import Link from "next/link"
 import { Suspense } from "react"
 
-export const dynamic = "force-static"
-export const revalidate = 30
+// export const dynamic = "force-static"
+// export const revalidate = 30
+
+export const metadata : Metadata = {
+    title: "Blog | Next JS Convex",
+    description: "Blog kami berisi berbagai macam informasi, trend yang terbaru kami sajikan untuk anda",
+    category: "Blogs",
+    authors: [{name: "Mohammad Amin", url: "https://mohammadmin.com"}],
+    robots: "index, follow",
+}
 
 export default async function BlogPage() {
+    // await connection()
+
     return (
         <div className="py-12">
             <div className="text-center mb-6">
@@ -44,7 +55,10 @@ function LoadingBlogUI() {
 }
 
 async function BlogList() {
-    await new Promise((resolve) => setTimeout(resolve, 5000))
+    "use cache"
+    cacheLife("hours")
+    cacheTag("blog")
+    // await new Promise((resolve) => setTimeout(resolve, 5000))
     const data = await fetchQuery(api.posts.getPosts)
 
     return (

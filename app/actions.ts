@@ -5,7 +5,7 @@ import { Id } from "@/convex/_generated/dataModel";
 import { fetchMutation } from "convex/nextjs";
 import { redirect } from "next/navigation";
 import { getAuthToken } from "./auth";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag, updateTag } from "next/cache";
 
 export async function createBlogActions(values: {
   title: string;
@@ -30,6 +30,7 @@ export async function createBlogActions(values: {
     };
   }
 
-  revalidatePath("/blogs");
+  // revalidatePath("/blogs");
+  updateTag('blog')
   redirect("/blogs");
 }

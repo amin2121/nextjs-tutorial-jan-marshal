@@ -1,10 +1,20 @@
+import { Suspense } from "react"
+
 interface DetailBlogProps {
     params: Promise<{
         blogId: string
     }>
 }
 
-export default async function DetailBlog({params} : DetailBlogProps) {
+export default function DetailBlog({params} : DetailBlogProps) {
+    return (
+        <Suspense fallback={null}>
+            <DetailBlogContent params={params}/>
+        </Suspense>
+    )
+}
+
+async function DetailBlogContent({params} : DetailBlogProps) {
     const {blogId} = await params
 
     return (

@@ -132,7 +132,7 @@ export default function CreateRoute() {
                                     </Field>
                                 )}/>
                         </FieldGroup>
-                        <Button type="submit" className={`${buttonVariants({variant: "default"})} w-full py-5 cursor-pointer`} disabled={isPending}>
+                        <Button type="submit" className={`${buttonVariants({variant: "default"})} py-5 cursor-pointer w-full`} disabled={isPending}>
                             {isPending ? (
                                 <>
                                     <Loader className="size-4 animate-spin"/>
